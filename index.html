@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LINGYUN | Crystal Thangka Art</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-gold: #d4af37;
+            --primary-purple: #7b68ee;
+            --dark-bg: #0a0a0f;
+            --dark-card: #12121a;
+            --text-light: #f5f5f5;
+            --text-muted: #a0a0a0;
+        }
+
+        body {
+            font-family: 'Noto Serif SC', serif;
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+
+        /* 导航栏 */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: linear-gradient(180deg, rgba(10,10,15,0.95) 0%, transparent 100%);
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            background: rgba(10,10,15,0.98);
+            padding: 15px 60px;
+        }
+
+        .logo {
+            font-family: 'Cinzel', serif;
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-gold), #fff5cc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 3px;
+        }
+
+        .nav-center {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 14px;
+            letter-spacing: 2px;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--primary-gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-gold);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        /* 语言切换器 */
+        .lang-switcher {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,255,255,0.05);
+            padding: 8px 12px;
+            border: 1px solid rgba(255,255,255,0.1);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .lang-switcher:hover {
+            border-color: var(--primary-gold);
+        }
+
+        .lang-switcher .globe {
+            font-size: 16px;
+        }
+
+        .lang-switcher select {
+            background: transparent;
+            border: none;
+            color: var(--text-light);
+            font-size: 13px;
+            cursor: pointer;
+            outline: none;
+            font-family: inherit;
+        }
+
+        .lang-switcher select option {
+            background: var(--dark-bg);
+            color: var(--text-light);
+        }
+
+        .nav-cta {
+            padding: 12px 30px;
+            background: linear-gradient(135deg, var(--primary-gold), #b8960c);
+            color: var(--dark-bg);
+            text-decoration: none;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        }
+
+        /* Hero区域 */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(ellipse at 20% 50%, rgba(123, 104, 238, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 50%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 100%, rgba(123, 104, 238, 0.1) 0%, transparent 50%);
+        }
+
+        /* 曼陀罗动画背景 */
+        .mandala {
+            position: absolute;
+            width: 800px;
+            height: 800px;
+            opacity: 0.05;
+            animation: rotate 120s linear infinite;
+        }
+
+        .mandala-left {
+            left: -400px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .mandala-right {
+            right: -400px;
+            top: 50%;
+            transform: translateY(-50%);
+            animation-direction: reverse;
+        }
+
+        @keyframes rotate {
+            from { transform: translateY(-50%) rotate(0deg); }
+            to { transform: translateY(-50%) rotate(360deg); }
+        }
+
+        .mandala svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 10;
+            max-width: 900px;
+            padding: 0 20px;
+        }
+
+        .hero-subtitle {
+            font-size: 14px;
+            letter-spacing: 8px;
+            color: var(--primary-gold);
+            margin-bottom: 30px;
+            text-transform: uppercase;
+        }
+
+        .hero-title {
+            font-size: 72px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, #fff 0%, var(--primary-gold) 50%, var(--primary-purple) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-desc {
+            font-size: 18px;
+            color: var(--text-muted);
+            line-height: 1.8;
+            margin-bottom: 50px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            padding: 18px 45px;
+            background: linear-gradient(135deg, var(--primary-gold), #b8960c);
+            color: var(--dark-bg);
+            text-decoration: none;
+            font-weight: 600;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-secondary {
+            padding: 18px 45px;
+            background: transparent;
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 600;
+            letter-spacing: 2px;
+            border: 1px solid rgba(255,255,255,0.3);
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary-gold);
+            color: var(--primary-gold);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        .scroll-indicator span {
+            font-size: 12px;
+            letter-spacing: 3px;
+            color: var(--text-muted);
+        }
+
+        .scroll-indicator .arrow {
+            width: 20px;
+            height: 20px;
+            border-right: 1px solid var(--primary-gold);
+            border-bottom: 1px solid var(--primary-gold);
+            transform: rotate(45deg);
+        }
+
+        /* 产品展示区 */
+        .products {
+            padding: 120px 60px;
+            background: linear-gradient(180deg, var(--dark-bg) 0%, var(--dark-card) 100%);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-tag {
+            font-size: 12px;
+            letter-spacing: 5px;
+            color: var(--primary-gold);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .section-title {
+            font-size: 48px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .section-desc {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background: var(--dark-bg);
+            border: 1px solid rgba(255,255,255,0.05);
+            overflow: hidden;
+            transition: all 0.5s ease;
+            position: relative;
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(212,175,55,0.1) 0%, transparent 50%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(212,175,55,0.3);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+        }
+
+        .product-card:hover::before {
+            opacity: 1;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 350px;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image::after {
+            content: '';
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(123,104,238,0.3) 0%, transparent 70%);
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.2); opacity: 0.8; }
+        }
+
+        .crystal-icon {
+            font-size: 80px;
+            z-index: 1;
+        }
+
+        .product-info {
+            padding: 30px;
+        }
+
+        .product-category {
+            font-size: 11px;
+            letter-spacing: 3px;
+            color: var(--primary-purple);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .product-name {
+            font-size: 22px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .product-desc {
+            color: var(--text-muted);
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .product-price {
+            font-size: 24px;
+            color: var(--primary-gold);
+            font-weight: 600;
+        }
+
+        /* 品牌故事 */
+        .story {
+            padding: 150px 60px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 100px;
+            max-width: 1400px;
+            margin: 0 auto;
+            align-items: center;
+        }
+
+        .story-image {
+            position: relative;
+        }
+
+        .story-image-main {
+            width: 100%;
+            height: 600px;
+            background: linear-gradient(135deg, #1a1a2e 0%, #0f0f1a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .story-image-main::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: conic-gradient(from 0deg, var(--primary-gold), var(--primary-purple), var(--primary-gold));
+            animation: rotate 20s linear infinite;
+            opacity: 0.3;
+        }
+
+        .thangka-placeholder {
+            width: 250px;
+            height: 350px;
+            border: 3px solid var(--primary-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 20px;
+            z-index: 1;
+            background: rgba(10,10,15,0.8);
+        }
+
+        .thangka-placeholder span {
+            font-size: 14px;
+            color: var(--primary-gold);
+            letter-spacing: 3px;
+        }
+
+        .story-badge {
+            position: absolute;
+            bottom: -30px;
+            right: -30px;
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(135deg, var(--primary-gold), #b8960c);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .story-badge .number {
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--dark-bg);
+        }
+
+        .story-badge .text {
+            font-size: 12px;
+            color: var(--dark-bg);
+            letter-spacing: 2px;
+        }
+
+        .story-content {
+            padding-right: 50px;
+        }
+
+        .story-content .section-tag {
+            text-align: left;
+        }
+
+        .story-content .section-title {
+            text-align: left;
+            margin-bottom: 30px;
+        }
+
+        .story-text {
+            color: var(--text-muted);
+            line-height: 2;
+            margin-bottom: 40px;
+        }
+
+        .story-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, rgba(212,175,55,0.2), rgba(123,104,238,0.2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .feature-text h4 {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .feature-text p {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        /* 特色服务 */
+        .services {
+            padding: 120px 60px;
+            background: var(--dark-card);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            text-align: center;
+            padding: 50px 30px;
+            background: var(--dark-bg);
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            border-color: rgba(212,175,55,0.3);
+            transform: translateY(-5px);
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 30px;
+            background: linear-gradient(135deg, rgba(212,175,55,0.1), rgba(123,104,238,0.1));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            border-radius: 50%;
+        }
+
+        .service-card h3 {
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* 客户评价 */
+        .testimonials {
+            padding: 120px 60px;
+            background: linear-gradient(180deg, var(--dark-card) 0%, var(--dark-bg) 100%);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background: var(--dark-card);
+            padding: 40px;
+            border: 1px solid rgba(255,255,255,0.05);
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            left: 30px;
+            font-size: 80px;
+            color: var(--primary-gold);
+            opacity: 0.2;
+            font-family: serif;
+            line-height: 1;
+        }
+
+        .testimonial-text {
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            color: var(--text-muted);
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary-gold), var(--primary-purple));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--dark-bg);
+        }
+
+        .author-info h4 {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .author-info p {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        /* CTA区域 */
+        .cta {
+            padding: 150px 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(ellipse at center, rgba(123, 104, 238, 0.2) 0%, transparent 50%),
+                radial-gradient(ellipse at 20% 80%, rgba(212, 175, 55, 0.15) 0%, transparent 40%);
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 10;
+        }
+
+        .cta .section-title {
+            margin-bottom: 20px;
+        }
+
+        .cta .section-desc {
+            margin-bottom: 50px;
+        }
+
+        /* 页脚 */
+        .footer {
+            padding: 80px 60px 40px;
+            background: #050508;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 60px;
+            max-width: 1400px;
+            margin: 0 auto 60px;
+        }
+
+        .footer-brand .logo {
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        .footer-brand p {
+            color: var(--text-muted);
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--primary-gold);
+            color: var(--dark-bg);
+        }
+
+        .footer-links h4 {
+            font-size: 16px;
+            margin-bottom: 25px;
+            color: var(--text-light);
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-gold);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .footer-bottom p {
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        /* 响应式 */
+        @media (max-width: 1200px) {
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 992px) {
+            .hero-title {
+                font-size: 48px;
+            }
+            .story {
+                grid-template-columns: 1fr;
+                gap: 60px;
+            }
+            .story-content {
+                padding-right: 0;
+                order: -1;
+            }
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 15px 20px;
+            }
+            .nav-links {
+                display: none;
+            }
+            .hero-title {
+                font-size: 36px;
+            }
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            .section-title {
+                font-size: 32px;
+            }
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* 浮动水晶动画 */
+        .floating-crystals {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .crystal {
+            position: absolute;
+            opacity: 0.1;
+            animation: float 15s ease-in-out infinite;
+        }
+
+        .crystal:nth-child(1) { left: 10%; top: 20%; animation-delay: 0s; }
+        .crystal:nth-child(2) { left: 80%; top: 30%; animation-delay: 2s; }
+        .crystal:nth-child(3) { left: 20%; top: 70%; animation-delay: 4s; }
+        .crystal:nth-child(4) { left: 70%; top: 80%; animation-delay: 6s; }
+        .crystal:nth-child(5) { left: 50%; top: 50%; animation-delay: 8s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(180deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- 浮动水晶背景 -->
+    <div class="floating-crystals">
+        <div class="crystal">💎</div>
+        <div class="crystal">✨</div>
+        <div class="crystal">💜</div>
+        <div class="crystal">🔮</div>
+        <div class="crystal">💫</div>
+    </div>
+
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="logo">LINGYUN</div>
+        <ul class="nav-links">
+            <li><a href="#home" data-i18n="nav.home">Home</a></li>
+            <li><a href="#products" data-i18n="nav.products">Products</a></li>
+            <li><a href="#story" data-i18n="nav.story">Our Story</a></li>
+            <li><a href="#services" data-i18n="nav.services">Services</a></li>
+            <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+        <div class="nav-right">
+            <div class="lang-switcher">
+                <span class="globe">🌐</span>
+                <select id="langSelect" onchange="switchLanguage(this.value)">
+                    <option value="en">English</option>
+                    <option value="zh">中文</option>
+                </select>
+            </div>
+            <a href="#contact" class="nav-cta" data-i18n="nav.cta">Inquire Now</a>
+        </div>
+    </nav>
+
+    <!-- Hero区域 -->
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+
+        <!-- 曼陀罗装饰 -->
+        <div class="mandala mandala-left">
+            <svg viewBox="0 0 200 200">
+                <circle cx="100" cy="100" r="80" fill="none" stroke="currentColor" stroke-width="0.5"/>
+                <circle cx="100" cy="100" r="60" fill="none" stroke="currentColor" stroke-width="0.5"/>
+                <circle cx="100" cy="100" r="40" fill="none" stroke="currentColor" stroke-width="0.5"/>
+                <path d="M100,20 L100,180 M20,100 L180,100" stroke="currentColor" stroke-width="0.3"/>
+                <path d="M100,100 L156.57,43.43 M100,100 L43.43,156.57 M100,100 L156.57,156.57 M100,100 L43.43,43.43" stroke="currentColor" stroke-width="0.3"/>
+            </svg>
+        </div>
+        <div class="mandala mandala-right">
+            <svg viewBox="0 0 200 200">
+                <circle cx="100" cy="100" r="80" fill="none" stroke="currentColor" stroke-width="0.5"/>
+                <circle cx="100" cy="100" r="60" fill="none" stroke="currentColor" stroke-width="0.5"/>
+                <circle cx="100" cy="100" r="40" fill="none" stroke="currentColor" stroke-width="0.5"/>
+                <path d="M100,20 L100,180 M20,100 L180,100" stroke="currentColor" stroke-width="0.3"/>
+            </svg>
+        </div>
+
+        <div class="hero-content">
+            <p class="hero-subtitle" data-i18n="hero.subtitle">Sacred Art & Crystal Energy</p>
+            <h1 class="hero-title" data-i18n="hero.title">Crystal Energy · Thangka Art</h1>
+            <p class="hero-desc" data-i18n="hero.desc">
+                Blending ancient Tibetan Buddhist art with natural crystal energy,
+                bringing deep healing and spiritual elevation to your mind, body, and soul.
+            </p>
+            <div class="hero-buttons">
+                <a href="#products" class="btn-primary" data-i18n="hero.btnExplore">Explore Collection</a>
+                <a href="#story" class="btn-secondary" data-i18n="hero.btnLearn">Learn More</a>
+            </div>
+        </div>
+
+        <div class="scroll-indicator">
+            <span data-i18n="hero.scroll">SCROLL</span>
+            <div class="arrow"></div>
+        </div>
+    </section>
+
+    <!-- 产品展示 -->
+    <section class="products" id="products">
+        <div class="section-header">
+            <p class="section-tag" data-i18n="products.tag">Our Collections</p>
+            <h2 class="section-title" data-i18n="products.title">Curated Collections</h2>
+            <p class="section-desc" data-i18n="products.desc">Each piece embodies the artisan's dedication and blessings, carrying the perfect fusion of ancient wisdom and modern aesthetics.</p>
+        </div>
+
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="crystal-icon">🔮</span>
+                </div>
+                <div class="product-info">
+                    <p class="product-category">Crystal Thangka</p>
+                    <h3 class="product-name" data-i18n="products.item1.name">Amethyst Guanyin Thangka</h3>
+                    <p class="product-desc" data-i18n="products.item1.desc">Hand-painted with natural amethyst and 24K gold powder, combining traditional Thangka craftsmanship for wisdom and serenity.</p>
+                    <p class="product-price">$1,680</p>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="crystal-icon">💎</span>
+                </div>
+                <div class="product-info">
+                    <p class="product-category">Energy Pendant</p>
+                    <h3 class="product-name" data-i18n="products.item2.name">Clear Quartz Mandala Pendant</h3>
+                    <p class="product-desc" data-i18n="products.item2.desc">Premium clear quartz carved with mandala patterns, purifying your energy field and enhancing spiritual awareness.</p>
+                    <p class="product-price">$480</p>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="crystal-icon">✨</span>
+                </div>
+                <div class="product-info">
+                    <p class="product-category">Meditation Set</p>
+                    <h3 class="product-name" data-i18n="products.item3.name">Seven Chakra Crystal Set</h3>
+                    <p class="product-desc" data-i18n="products.item3.desc">Seven natural crystals corresponding to the seven chakras, paired with a Thangka meditation mat for balanced body-mind energy.</p>
+                    <p class="product-price">$1,180</p>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="crystal-icon">🌟</span>
+                </div>
+                <div class="product-info">
+                    <p class="product-category">Limited Edition</p>
+                    <h3 class="product-name" data-i18n="products.item4.name">Vajrasattva Crystal Thangka</h3>
+                    <p class="product-desc" data-i18n="products.item4.desc">Limited collector's edition featuring rare rainbow crystal, includes master-signed certificate of authenticity.</p>
+                    <p class="product-price">$8,880</p>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="crystal-icon">💜</span>
+                </div>
+                <div class="product-info">
+                    <p class="product-category">Home Decor</p>
+                    <h3 class="product-name" data-i18n="products.item5.name">Rose Quartz Lotus Sculpture</h3>
+                    <p class="product-desc" data-i18n="products.item5.desc">Natural rose quartz carved into lotus form with Thangka-style painted base, attracting love and harmonious relationships.</p>
+                    <p class="product-price">$298</p>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="crystal-icon">🌙</span>
+                </div>
+                <div class="product-info">
+                    <p class="product-category">Bracelet</p>
+                    <h3 class="product-name" data-i18n="products.item6.name">Moonstone Mala Bracelet</h3>
+                    <p class="product-desc" data-i18n="products.item6.desc">108 selected moonstone beads with Tibetan silver Thangka totem spacers, awakening inner wisdom.</p>
+                    <p class="product-price">$208</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 品牌故事 -->
+    <section class="story" id="story">
+        <div class="story-image">
+            <div class="story-image-main">
+                <div class="thangka-placeholder">
+                    <span data-i18n="story.thangkaLabel">Thangka Art</span>
+                    <span style="font-size: 48px;">🙏</span>
+                    <span>THANGKA</span>
+                </div>
+            </div>
+            <div class="story-badge">
+                <span class="number">15</span>
+                <span class="text" data-i18n="story.years">Years Legacy</span>
+            </div>
+        </div>
+
+        <div class="story-content">
+            <p class="section-tag" data-i18n="story.tag">Our Story</p>
+            <h2 class="section-title" data-i18n="story.title">Ancient Wisdom · Artisan Heritage</h2>
+            <p class="story-text" data-i18n="story.text">
+                LINGYUN was founded in 2010, born from a deep love and reverence for Tibetan Buddhist art. We have established long-term partnerships with Thangka masters in Tibet and Nepal, bringing this ancient sacred art to the world.
+                <br><br>
+                We carefully select premium natural crystals from Brazil and Uruguay, combining them with traditional Thangka painting techniques to create unique spiritual artworks. Each piece is blessed by high lamas, carrying blessings and energy from the Himalayan highlands.
+            </p>
+
+            <div class="story-features">
+                <div class="feature-item">
+                    <div class="feature-icon">🎨</div>
+                    <div class="feature-text">
+                        <h4 data-i18n="story.feature1.title">Hand-Painted</h4>
+                        <p data-i18n="story.feature1.desc">Traditional methods, artisan craftsmanship</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">💎</div>
+                    <div class="feature-text">
+                        <h4 data-i18n="story.feature2.title">Natural Crystals</h4>
+                        <p data-i18n="story.feature2.desc">Sourced from world's finest mines</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🙏</div>
+                    <div class="feature-text">
+                        <h4 data-i18n="story.feature3.title">Lama Blessed</h4>
+                        <p data-i18n="story.feature3.desc">Traditional Tibetan Buddhist consecration</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">📜</div>
+                    <div class="feature-text">
+                        <h4 data-i18n="story.feature4.title">Certificate</h4>
+                        <p data-i18n="story.feature4.desc">Individually numbered authenticity</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 特色服务 -->
+    <section class="services" id="services">
+        <div class="section-header">
+            <p class="section-tag" data-i18n="services.tag">Our Services</p>
+            <h2 class="section-title" data-i18n="services.title">Premium Services</h2>
+            <p class="section-desc" data-i18n="services.desc">Providing you with a comprehensive luxury experience from consultation to after-sales.</p>
+        </div>
+
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🎯</div>
+                <h3 data-i18n="services.item1.title">Custom Design</h3>
+                <p data-i18n="services.item1.desc">Tailored crystal Thangka creations based on your needs and energy field.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🌍</div>
+                <h3 data-i18n="services.item2.title">Global Shipping</h3>
+                <p data-i18n="services.item2.desc">Professional packaging, secure air freight to 200+ countries worldwide.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">📿</div>
+                <h3 data-i18n="services.item3.title">Blessing Service</h3>
+                <p data-i18n="services.item3.desc">Each piece can be arranged for traditional Tibetan Buddhist blessing ceremony.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">💬</div>
+                <h3 data-i18n="services.item4.title">Spiritual Guidance</h3>
+                <p data-i18n="services.item4.desc">Expert consultants explain crystal energy and Thangka meanings for daily use.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 客户评价 -->
+    <section class="testimonials">
+        <div class="section-header">
+            <p class="section-tag" data-i18n="testimonials.tag">Testimonials</p>
+            <h2 class="section-title" data-i18n="testimonials.title">Client Voices</h2>
+            <p class="section-desc" data-i18n="testimonials.desc">Real feedback from our clients around the world.</p>
+        </div>
+
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <p class="testimonial-text" data-i18n="testimonials.item1.text">
+                    This Amethyst Guanyin Thangka is absolutely stunning! After hanging it in my meditation room, the entire space feels softer and more peaceful. Every meditation session brings deep tranquility.
+                </p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">S</div>
+                    <div class="author-info">
+                        <h4>Sarah M.</h4>
+                        <p data-i18n="testimonials.item1.location">California, USA</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <p class="testimonial-text" data-i18n="testimonials.item2.text">
+                    As a crystal collector, LINGYUN's quality truly impressed me. The energy of each crystal is incredibly pure, and combined with Thangka art, they are truly one-of-a-kind.
+                </p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">K</div>
+                    <div class="author-info">
+                        <h4>Kenji T.</h4>
+                        <p data-i18n="testimonials.item2.location">Tokyo, Japan</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <p class="testimonial-text" data-i18n="testimonials.item3.text">
+                    A birthday gift for my mother - she was moved to tears when she received it. Beautiful packaging, detailed usage guide, and certificate of authenticity. So thoughtful!
+                </p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">E</div>
+                    <div class="author-info">
+                        <h4>Emma L.</h4>
+                        <p data-i18n="testimonials.item3.location">London, UK</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA区域 -->
+    <section class="cta" id="contact">
+        <div class="cta-bg"></div>
+        <div class="cta-content">
+            <p class="section-tag" data-i18n="cta.tag">Contact Us</p>
+            <h2 class="section-title" data-i18n="cta.title">Begin Your Spiritual Journey</h2>
+            <p class="section-desc" data-i18n="cta.desc">Whether you're seeking a unique collector's piece or hoping to customize your personal energy talisman, we are here to serve you.</p>
+            <div class="hero-buttons">
+                <a href="mailto:contact@lingyun.com" class="btn-primary" data-i18n="cta.btnEmail">Email Inquiry</a>
+                <a href="#" class="btn-secondary" data-i18n="cta.btnVideo">Book Video Tour</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="logo">LINGYUN</div>
+                <p data-i18n="footer.brand">LINGYUN — Blending ancient Tibetan Buddhist art with natural crystal energy, bringing unique spiritual artworks to clients worldwide.</p>
+                <div class="social-links">
+                    <a href="#">📘</a>
+                    <a href="#">📸</a>
+                    <a href="#">🐦</a>
+                    <a href="#">📺</a>
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <h4 data-i18n="footer.products">Collections</h4>
+                <ul>
+                    <li><a href="#" data-i18n="footer.products1">Crystal Thangka</a></li>
+                    <li><a href="#" data-i18n="footer.products2">Energy Pendants</a></li>
+                    <li><a href="#" data-i18n="footer.products3">Meditation Sets</a></li>
+                    <li><a href="#" data-i18n="footer.products4">Limited Editions</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4 data-i18n="footer.about">About Us</h4>
+                <ul>
+                    <li><a href="#" data-i18n="footer.about1">Brand Story</a></li>
+                    <li><a href="#" data-i18n="footer.about2">Artisan Team</a></li>
+                    <li><a href="#" data-i18n="footer.about3">Partners</a></li>
+                    <li><a href="#" data-i18n="footer.about4">News</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4 data-i18n="footer.support">Support</h4>
+                <ul>
+                    <li><a href="#" data-i18n="footer.support1">Shipping Info</a></li>
+                    <li><a href="#" data-i18n="footer.support2">Returns Policy</a></li>
+                    <li><a href="#" data-i18n="footer.support3">FAQ</a></li>
+                    <li><a href="#" data-i18n="footer.support4">Contact Us</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2024 LINGYUN. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 多语言数据
+        const translations = {
+            en: {
+                // 导航
+                'nav.home': 'Home',
+                'nav.products': 'Products',
+                'nav.story': 'Our Story',
+                'nav.services': 'Services',
+                'nav.contact': 'Contact',
+                'nav.cta': 'Inquire Now',
+
+                // Hero
+                'hero.subtitle': 'Sacred Art & Crystal Energy',
+                'hero.title': 'Crystal Energy · Thangka Art',
+                'hero.desc': 'Blending ancient Tibetan Buddhist art with natural crystal energy, bringing deep healing and spiritual elevation to your mind, body, and soul.',
+                'hero.btnExplore': 'Explore Collection',
+                'hero.btnLearn': 'Learn More',
+                'hero.scroll': 'SCROLL',
+
+                // 产品
+                'products.tag': 'Our Collections',
+                'products.title': 'Curated Collections',
+                'products.desc': 'Each piece embodies the artisan\'s dedication and blessings, carrying the perfect fusion of ancient wisdom and modern aesthetics.',
+                'products.item1.name': 'Amethyst Guanyin Thangka',
+                'products.item1.desc': 'Hand-painted with natural amethyst and 24K gold powder, combining traditional Thangka craftsmanship for wisdom and serenity.',
+                'products.item2.name': 'Clear Quartz Mandala Pendant',
+                'products.item2.desc': 'Premium clear quartz carved with mandala patterns, purifying your energy field and enhancing spiritual awareness.',
+                'products.item3.name': 'Seven Chakra Crystal Set',
+                'products.item3.desc': 'Seven natural crystals corresponding to the seven chakras, paired with a Thangka meditation mat for balanced body-mind energy.',
+                'products.item4.name': 'Vajrasattva Crystal Thangka',
+                'products.item4.desc': 'Limited collector\'s edition featuring rare rainbow crystal, includes master-signed certificate of authenticity.',
+                'products.item5.name': 'Rose Quartz Lotus Sculpture',
+                'products.item5.desc': 'Natural rose quartz carved into lotus form with Thangka-style painted base, attracting love and harmonious relationships.',
+                'products.item6.name': 'Moonstone Mala Bracelet',
+                'products.item6.desc': '108 selected moonstone beads with Tibetan silver Thangka totem spacers, awakening inner wisdom.',
+
+                // 品牌故事
+                'story.tag': 'Our Story',
+                'story.title': 'Ancient Wisdom · Artisan Heritage',
+                'story.text': 'LINGYUN was founded in 2010, born from a deep love and reverence for Tibetan Buddhist art. We have established long-term partnerships with Thangka masters in Tibet and Nepal, bringing this ancient sacred art to the world.<br><br>We carefully select premium natural crystals from Brazil and Uruguay, combining them with traditional Thangka painting techniques to create unique spiritual artworks. Each piece is blessed by high lamas, carrying blessings and energy from the Himalayan highlands.',
+                'story.thangkaLabel': 'Thangka Art',
+                'story.years': 'Years Legacy',
+                'story.feature1.title': 'Hand-Painted',
+                'story.feature1.desc': 'Traditional methods, artisan craftsmanship',
+                'story.feature2.title': 'Natural Crystals',
+                'story.feature2.desc': 'Sourced from world\'s finest mines',
+                'story.feature3.title': 'Lama Blessed',
+                'story.feature3.desc': 'Traditional Tibetan Buddhist consecration',
+                'story.feature4.title': 'Certificate',
+                'story.feature4.desc': 'Individually numbered authenticity',
+
+                // 服务
+                'services.tag': 'Our Services',
+                'services.title': 'Premium Services',
+                'services.desc': 'Providing you with a comprehensive luxury experience from consultation to after-sales.',
+                'services.item1.title': 'Custom Design',
+                'services.item1.desc': 'Tailored crystal Thangka creations based on your needs and energy field.',
+                'services.item2.title': 'Global Shipping',
+                'services.item2.desc': 'Professional packaging, secure air freight to 200+ countries worldwide.',
+                'services.item3.title': 'Blessing Service',
+                'services.item3.desc': 'Each piece can be arranged for traditional Tibetan Buddhist blessing ceremony.',
+                'services.item4.title': 'Spiritual Guidance',
+                'services.item4.desc': 'Expert consultants explain crystal energy and Thangka meanings for daily use.',
+
+                // 评价
+                'testimonials.tag': 'Testimonials',
+                'testimonials.title': 'Client Voices',
+                'testimonials.desc': 'Real feedback from our clients around the world.',
+                'testimonials.item1.text': 'This Amethyst Guanyin Thangka is absolutely stunning! After hanging it in my meditation room, the entire space feels softer and more peaceful. Every meditation session brings deep tranquility.',
+                'testimonials.item1.location': 'California, USA',
+                'testimonials.item2.text': 'As a crystal collector, LINGYUN\'s quality truly impressed me. The energy of each crystal is incredibly pure, and combined with Thangka art, they are truly one-of-a-kind.',
+                'testimonials.item2.location': 'Tokyo, Japan',
+                'testimonials.item3.text': 'A birthday gift for my mother - she was moved to tears when she received it. Beautiful packaging, detailed usage guide, and certificate of authenticity. So thoughtful!',
+                'testimonials.item3.location': 'London, UK',
+
+                // CTA
+                'cta.tag': 'Contact Us',
+                'cta.title': 'Begin Your Spiritual Journey',
+                'cta.desc': 'Whether you\'re seeking a unique collector\'s piece or hoping to customize your personal energy talisman, we are here to serve you.',
+                'cta.btnEmail': 'Email Inquiry',
+                'cta.btnVideo': 'Book Video Tour',
+
+                // 页脚
+                'footer.brand': 'LINGYUN — Blending ancient Tibetan Buddhist art with natural crystal energy, bringing unique spiritual artworks to clients worldwide.',
+                'footer.products': 'Collections',
+                'footer.products1': 'Crystal Thangka',
+                'footer.products2': 'Energy Pendants',
+                'footer.products3': 'Meditation Sets',
+                'footer.products4': 'Limited Editions',
+                'footer.about': 'About Us',
+                'footer.about1': 'Brand Story',
+                'footer.about2': 'Artisan Team',
+                'footer.about3': 'Partners',
+                'footer.about4': 'News',
+                'footer.support': 'Support',
+                'footer.support1': 'Shipping Info',
+                'footer.support2': 'Returns Policy',
+                'footer.support3': 'FAQ',
+                'footer.support4': 'Contact Us'
+            },
+            zh: {
+                // 导航
+                'nav.home': '首页',
+                'nav.products': '产品',
+                'nav.story': '品牌故事',
+                'nav.services': '服务',
+                'nav.contact': '联系我们',
+                'nav.cta': '立即咨询',
+
+                // Hero
+                'hero.subtitle': '神圣艺术 · 水晶能量',
+                'hero.title': '能量水晶 · 唐卡艺术',
+                'hero.desc': '将千年藏传佛教艺术与天然水晶能量完美融合，为您带来身心灵的深层疗愈与精神升华。',
+                'hero.btnExplore': '探索产品',
+                'hero.btnLearn': '了解更多',
+                'hero.scroll': '向下滚动',
+
+                // 产品
+                'products.tag': '臻选系列',
+                'products.title': '匠心之作',
+                'products.desc': '每一件作品都凝聚着匠人的心血与祝福，承载着古老智慧与现代美学的完美交融。',
+                'products.item1.name': '紫水晶观音唐卡',
+                'products.item1.desc': '采用天然紫水晶与24K金粉手绘，融合传统唐卡工艺，带来智慧与宁静。',
+                'products.item2.name': '白水晶曼陀罗吊坠',
+                'products.item2.desc': '顶级白水晶雕刻曼陀罗图案，净化能量场，提升灵性觉知。',
+                'products.item3.name': '七脉轮水晶套装',
+                'products.item3.desc': '七种天然水晶对应七大脉轮，配合唐卡冥想垫，平衡身心能量。',
+                'products.item4.name': '金刚萨埵水晶唐卡',
+                'products.item4.desc': '限量版收藏级作品，采用稀有彩虹水晶，附大师亲笔签名证书。',
+                'products.item5.name': '粉晶莲花摆件',
+                'products.item5.desc': '天然粉晶雕琢莲花造型，唐卡风格彩绘底座，招桃花增人缘。',
+                'products.item6.name': '月光石佛珠手链',
+                'products.item6.desc': '108颗精选月光石，配合藏银唐卡图腾隔珠，开启内在智慧。',
+
+                // 品牌故事
+                'story.tag': '品牌故事',
+                'story.title': '千年智慧 · 匠心传承',
+                'story.text': '灵韵阁创立于2010年，源自对藏传佛教艺术的深厚热爱与敬仰。我们与西藏、尼泊尔的唐卡大师建立了长期合作，将这门古老的神圣艺术带向世界。<br><br>我们精心甄选来自巴西、乌拉圭的顶级天然水晶，结合传统唐卡绘制技艺，创造出独一无二的灵性艺术品。每一件作品都经过高僧加持，蕴含着来自雪域高原的祝福与能量。',
+                'story.thangkaLabel': '唐卡艺术',
+                'story.years': '年传承',
+                'story.feature1.title': '纯手工绘制',
+                'story.feature1.desc': '传承古法，匠心独运',
+                'story.feature2.title': '天然水晶',
+                'story.feature2.desc': '严选全球顶级矿石',
+                'story.feature3.title': '高僧加持',
+                'story.feature3.desc': '藏传佛教仪轨开光',
+                'story.feature4.title': '收藏证书',
+                'story.feature4.desc': '每件作品独立编号',
+
+                // 服务
+                'services.tag': '专属服务',
+                'services.title': '尊享体验',
+                'services.desc': '为您提供从咨询到售后的全方位尊享体验。',
+                'services.item1.title': '私人定制',
+                'services.item1.desc': '根据您的需求和能量场，量身定制专属水晶唐卡作品。',
+                'services.item2.title': '全球配送',
+                'services.item2.desc': '专业包装，安全空运，支持全球200+国家和地区配送。',
+                'services.item3.title': '开光加持',
+                'services.item3.desc': '每件作品均可安排藏传佛教高僧进行传统仪轨加持。',
+                'services.item4.title': '灵性咨询',
+                'services.item4.desc': '专业顾问为您解读水晶能量与唐卡寓意，指导日常使用。',
+
+                // 评价
+                'testimonials.tag': '客户心声',
+                'testimonials.title': '真实反馈',
+                'testimonials.desc': '来自世界各地客户的真实反馈。',
+                'testimonials.item1.text': '这幅紫水晶观音唐卡真的太美了！挂在冥想室后，整个空间的能量都变得柔和宁静。每次冥想都能感受到深深的平静。',
+                'testimonials.item1.location': '美国·加州',
+                'testimonials.item2.text': '作为水晶收藏爱好者，灵韵阁的品质让我印象深刻。每颗水晶的能量都非常纯净，结合唐卡艺术更是独一无二。',
+                'testimonials.item2.location': '日本·东京',
+                'testimonials.item3.text': '送给母亲的生日礼物，她收到后感动得热泪盈眶。包装精美，还附有详细的使用指南和收藏证书，非常贴心。',
+                'testimonials.item3.location': '英国·伦敦',
+
+                // CTA
+                'cta.tag': '联系我们',
+                'cta.title': '开启您的灵性之旅',
+                'cta.desc': '无论您是寻找一件独特的收藏品，还是希望定制专属的能量护身符，我们都将竭诚为您服务。',
+                'cta.btnEmail': '发送邮件咨询',
+                'cta.btnVideo': '预约视频鉴赏',
+
+                // 页脚
+                'footer.brand': '灵韵阁 — 将千年藏传佛教艺术与天然水晶能量完美融合，为全球客户带来独一无二的灵性艺术品。',
+                'footer.products': '产品系列',
+                'footer.products1': '水晶唐卡',
+                'footer.products2': '能量吊坠',
+                'footer.products3': '冥想套装',
+                'footer.products4': '限量珍藏',
+                'footer.about': '关于我们',
+                'footer.about1': '品牌故事',
+                'footer.about2': '匠人团队',
+                'footer.about3': '合作伙伴',
+                'footer.about4': '新闻动态',
+                'footer.support': '客户服务',
+                'footer.support1': '配送说明',
+                'footer.support2': '退换政策',
+                'footer.support3': '常见问题',
+                'footer.support4': '联系我们'
+            }
+        };
+
+        // 当前语言
+        let currentLang = 'en';
+
+        // 切换语言
+        function switchLanguage(lang) {
+            currentLang = lang;
+            document.documentElement.lang = lang;
+
+            // 更新页面标题
+            document.title = lang === 'en' ? 'LINGYUN | Crystal Thangka Art' : '灵韵阁 | 能量水晶唐卡艺术';
+
+            // 更新所有带有 data-i18n 属性的元素
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang][key]) {
+                    if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+                        el.placeholder = translations[lang][key];
+                    } else {
+                        el.innerHTML = translations[lang][key];
+                    }
+                }
+            });
+
+            // 保存语言偏好
+            localStorage.setItem('preferredLang', lang);
+        }
+
+        // 页面加载时检查保存的语言偏好
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedLang = localStorage.getItem('preferredLang') || 'en';
+            document.getElementById('langSelect').value = savedLang;
+            switchLanguage(savedLang);
+        });
+
+        // 导航栏滚动效果
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
